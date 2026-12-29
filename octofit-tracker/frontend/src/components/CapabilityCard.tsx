@@ -1,11 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { getJson } from '../api/client.js';
 
 type ApiRecord = Record<string, unknown>;
 type Props = {
   title: string;
   description: string;
-  endpoint: string;
+  loadItems: () => Promise<unknown>;
   itemsKey: string;
   emptyMessage: string;
   renderItem: (item: ApiRecord) => ReactNode;
@@ -15,7 +14,7 @@ function isRecord(value: unknown): value is ApiRecord {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-export function CapabilityCard({ title, description, endpoint, itemsKey, emptyMessage, renderItem }: Props) {
+export function CapabilityCard({ title, description, loadItems, itemsKey, emptyMessage, renderItem }: Props) {
   const [items, setItems] = useState<ApiRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +22,7 @@ export function CapabilityCard({ title, description, endpoint, itemsKey, emptyMe
   useEffect(() => {
     setLoading(true);
     setError(null);
-    void getJson<unknown>(endpoint)
+    void loadItems()
       .then((response) => {
         if (!isRecord(response) || !Array.isArray(response[itemsKey]) || !response[itemsKey].every(isRecord)) {
           throw new Error('The server returned an invalid response.');
@@ -34,7 +33,7 @@ export function CapabilityCard({ title, description, endpoint, itemsKey, emptyMe
         setError(cause instanceof Error ? cause.message : 'Unknown error');
       })
       .finally(() => setLoading(false));
-  }, [endpoint, itemsKey]);
+  }, [loadItems, itemsKey]);
 
   return (
     <section className="card h-100">

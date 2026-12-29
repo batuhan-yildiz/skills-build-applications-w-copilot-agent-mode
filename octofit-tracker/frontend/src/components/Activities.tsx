@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 export default function Activities() {
@@ -5,7 +6,7 @@ export default function Activities() {
     <CapabilityCard
       title="Activities"
       description="Track student activity minutes and points."
-      endpoint="/api/activities"
+      loadItems={() => getJson<unknown>('/api/activities')}
       itemsKey="activities"
       emptyMessage="No activities yet."
       renderItem={(activity) => (

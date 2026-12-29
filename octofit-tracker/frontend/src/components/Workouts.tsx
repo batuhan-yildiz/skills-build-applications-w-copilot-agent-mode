@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 export default function Workouts() {
@@ -5,7 +6,7 @@ export default function Workouts() {
     <CapabilityCard
       title="Workout suggestions"
       description="Recommend workouts from activity patterns."
-      endpoint={`/api/workouts/suggestions/${encodeURIComponent('mona@example.com')}`}
+      loadItems={() => getJson<unknown>(`/api/workouts/suggestions/${encodeURIComponent('mona@example.com')}`)}
       itemsKey="suggestions"
       emptyMessage="No workout suggestions yet."
       renderItem={(workout) => (

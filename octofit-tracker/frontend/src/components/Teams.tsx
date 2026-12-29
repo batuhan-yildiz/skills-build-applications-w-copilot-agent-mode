@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 
 export default function Teams() {
@@ -5,7 +6,7 @@ export default function Teams() {
     <CapabilityCard
       title="Teams"
       description="Manage teams and members."
-      endpoint="/api/teams"
+      loadItems={() => getJson<unknown>('/api/teams')}
       itemsKey="teams"
       emptyMessage="No teams yet."
       renderItem={(team) => (
